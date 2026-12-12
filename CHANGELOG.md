@@ -2,6 +2,13 @@
 
 All notable development changes for `T000049-matrix-reasoning` are documented here.
 
+## Unreleased - 2026-12-12
+
+- Separated the experimental item bank from task 48. Added pentagons and new count, layout and rotation cycles.
+- Balanced answer positions in each scored level and matched the browser schedule using seed 49049.
+- Excluded practice from summary metrics. Kept the warning and full timeout separate and switched duration fields to seconds.
+- Added session identity, ordered options and regression tests.
+
 ## [v0.1.0-dev] - 2026-04-16
 
 ### Added

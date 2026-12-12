@@ -1,5 +1,9 @@
 # Task Logic Audit
 
+## 2026-12-12 implementation note
+
+The bank is an original experimental matrix task. The cited work motivates the paradigm. It provides no item calibration or norms for this implementation. The schedule is fixed with three practice items followed by twelve scored items. Each scored category uses each answer key once. Seed 49049 yields block seed 22784. Options are held fixed across both windows. The first deadline starts the warning, and only the second deadline marks a full timeout. Scoring excludes practice, includes omissions in the accuracy denominator, and averages correct RTs only.
+
 ## 1. Paradigm Intent
 
 - Task: Matrix Reasoning
@@ -44,7 +48,7 @@
 
 2. State name: blank_screen
    - Onset trigger: `blank_onset`
-   - Stimuli shown: white blank screen
+   - Stimuli shown: black blank screen
    - Valid keys: none
    - Timeout behavior: fixed 100 ms
    - Next state: matrix_response_open
@@ -140,20 +144,20 @@ For every screen with multiple simultaneous options/stimuli:
 
 - Screen name: matrix_response_open
   - Stimulus IDs shown together: matrix panels, answer cards, `response_prompt`
-  - Layout anchors (`pos`): 3x3 matrix centered on the upper half of the screen; answer cards in a 2x2 array below; response prompt at `[0, -345]`
-  - Size/spacing (`height`, width, wrap): matrix panels `88 px`; answer cards `132 x 92 px`; prompt `height: 24`, `wrapWidth: 980`
+  - Layout anchors (`pos`): 3x3 matrix centered on the upper half of the screen; answer cards in a 2x2 array below; response prompt at `[0, -305]`
+  - Size/spacing (`height`, width, wrap): matrix panels `88 px`; answer cards `132 x 88 px`; prompt `height: 24`, `wrapWidth: 980`
   - Readability/overlap checks: matrix stays visually separated from the answer cards; the prompt sits below the answer grid without overlap
   - Rationale: mirror a standard matrix-reasoning layout with the problem above and four choices below
 
 - Screen name: matrix_response_warning
   - Stimulus IDs shown together: matrix panels, answer cards, `response_prompt`, `clock_warning`
-  - Layout anchors (`pos`): warning banner at `[0, 300]`; other elements keep the same positions as the open window
+  - Layout anchors (`pos`): warning banner at `[0, 307]`; other elements keep the same positions as the open window
   - Size/spacing (`height`, width, wrap): warning `height: 24`, `wrapWidth: 500`
   - Readability/overlap checks: warning text is placed above the matrix so it does not cover the reasoning grid or answer cards
   - Rationale: preserve the same stimulus layout while clearly marking the late-response phase
 
-- Screen name: practice feedback / block break / goodbye
-  - Stimulus IDs shown together: `practice_feedback_*`, `block_break`, `good_bye`
+- Screen name: practice feedback / goodbye
+  - Stimulus IDs shown together: `practice_feedback_*`, `good_bye`
   - Layout anchors (`pos`): centered at `[0, 0]`
   - Size/spacing (`height`, width, wrap): `height: 26-30`, `wrapWidth: 700-1000`
   - Readability/overlap checks: single centered text block, no concurrent visual elements
@@ -184,7 +188,7 @@ Map each phase/state to trigger code and semantics.
 - Custom controller used? (yes/no): no
 - If yes, why PsyFlow-native path is insufficient: not applicable
 - Legacy/backward-compatibility fallback logic required? (yes/no): no
-- If yes, scope and removal plan: not applicable; the only compatibility helper is the generic duration normalization for long response windows stored in milliseconds
+- If yes, scope and removal plan: no duration conversion is needed. Configuration values are seconds
 
 ## 8. Inference Log
 
